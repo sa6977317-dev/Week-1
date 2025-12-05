@@ -1,29 +1,30 @@
 import express from "express";
-import connectDb from "./connectDB.js";
+import dbConnect from "./dbConnect.js";
 import dotenv from "dotenv";
 import cors from "cors";
-import health from "./routes/health.js";
+import health from "./routers/health.js";
 
-// Environmental variables configuration
+// Load settings from the .env file
 dotenv.config();
 
-// ENvironmntal Variables
+// Read required values from environment variables
 const PORT = process.env.PORTNUMBER || 8000;
 const DB_URL = process.env.DB_URL;
 
-// Connect to MongoDB database
-connectDb(DB_URL);
+// Start the database connection
+dbConnect(DB_URL);
 
-// Initialize Express server
+// Create the Express application
 const server = express();
 
-// Enable CORS and parse JSON request bodies
+// Middlewares: allow cross-origin requests and handle JSON input
 server.use(cors({ origin: "*" }));
 server.use(express.json());
 
-// Routes Setup
+// Register routes
 server.get("/health", health);
 
+// Launch the server
 server.listen(PORT, () => {
   console.log("Server Up..");
 });

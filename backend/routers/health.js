@@ -1,4 +1,4 @@
-import userData from "../models/userData.js";
+import userData from "../Models/userData.js";
 
 const health = async (req, res) => {
   try {

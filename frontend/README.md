@@ -1,59 +1,69 @@
-## Full Stack Project – React, Vite, Tailwind, Express.js, MongoDB
+## Full-Stack Application – React, Vite, Tailwind, Express.js & MongoDB
 
-This project is a complete full-stack web application built using a modern JavaScript tech stack. The frontend runs on React (with Vite) and Tailwind CSS, while the backend is powered by Express.js and connected to a MongoDB database. The aim is to create a clean, scalable, and production-ready project skeleton for full-stack development.
+This project is a fully functional full-stack setup that uses a modern JavaScript ecosystem.
+The client side is created using React (powered by Vite) and styled with Tailwind CSS.
+The server is built with Express.js, and the data is stored in a MongoDB database.
+The goal is to provide a simple, organized, and scalable starting point for full-stack applications.
 
-## Tech Stack
+## Technologies Used
 
-Frontend
-React + Vite
+## Frontend
+
+React
+Vite
 Tailwind CSS
-Node Modules
+Node modules
 
-Backend
+## Backend
+
 Node.js
 Express.js
-
 Database
 MongoDB
 
-## Project Structure
+## Folder Layout
 
-/project-root
+project-root
 │
-├── /fontend # React + Vite frontend
+├── /frontend # React + Vite client
 │ ├── src
 │ ├── public
 │ └── tailwind.config.js
 │
-├── /backend # Express.js backend
+├── /backend # Express API
 │ ├── routes
-│ ├── models # MongoDB/Mongoose models
+│ ├── models # Database models
 │ └── index.js
 
-🔧 Installation & Setup
+🔧 Setup Instructions
 
-1. Install Dependencies
+1. Install Required Packages
 
-Frontend:
+Frontend
+
 cd frontend
 npm install
 
-Backend:
+Backend
 
 cd backend
 npm install
 
-2. Environment Variables
-   Create a .env file inside the server folder:
+2. Add Environment Variables
+
+Create a file named .env inside the backend folder and add:
 
 PORT=8000
 DB_URL=your_mongodb_connection_string
 
-3. Run the Project
-   Start frontend (React + Vite):
-   cd frontend
-   npm run dev
+3. Run the Application
 
-Start backend (Express server):
+Start the frontend (React + Vite):
+
+cd frontend
+npm run dev
+
+Start the backend (Express server):
+
 cd backend
 npm run dev

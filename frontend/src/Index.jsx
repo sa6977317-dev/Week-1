@@ -2,102 +2,67 @@ import { useEffect, useState } from "react";
 import "./index.css";
 
 const Index = () => {
-  // State to store all users fetched from backend
-  const [userData, setUserData] = useState([]);
+  // ========= LOCAL STATE FOR DATA COMING FROM API ==========
+  const [records, setRecords] = useState([]);
 
-  // ===== SHOWING TE USER DATA ON FIRST RENDER ======
+  // ========= FETCH DATA WHEN PAGE LOADS ==========
   useEffect(() => {
-    const fetchInfo = async () => {
-      //  REQUEST OPTIONS
-      let reqOpt = {
-        method: "GET",
-        headers: { "Content-Type": "application/json" },
-      };
-
+    const loadUsers = async () => {
       try {
-        // GET REQUEST
-        let resultDb = await fetch(
-          `${import.meta.env.VITE_BACKEND_URL}health`,
-          reqOpt
-        );
+        const req = await fetch(`${import.meta.env.VITE_BACKEND_URL}health`, {
+          method: "GET",
+          headers: { "Content-Type": "application/json" },
+        });
 
-        if (resultDb.ok) {
-          let response = await resultDb.json();
-          setUserData(response.message);
-        } else {
-          console.log(resultDb);
+        if (!req.ok) {
+          console.error("Request failed:", req.status);
+          return;
         }
-      } catch (error) {
-        console.log(error);
+
+        const out = await req.json();
+        setRecords(out.message);
+      } catch (err) {
+        console.error("Error fetching data:", err);
       }
     };
 
-    fetchInfo();
+    loadUsers();
   }, []);
 
   return (
-    <main>
-      {/* ================== NAVIGATION BAR ===================  */}
-      <nav className="w-full h-[70px] bg-black/10 flex items-center justify-start">
-        <h1 className="pl-5 font-semibold text-[1.4rem] text-black">
-          Built by Saad Ali
-        </h1>
-      </nav>
+    <main className="min-h-screen bg-white">
+      {/* ================= TOP BAR ================= */}
+      <header className="h-[70px] bg-blue-500 flex items-center justify-center px-5">
+        <h2 className="text-[1.4rem] font-semibold text-white">
+          Built By Saif Ali
+        </h2>
+      </header>
 
-      {/* ==================  USER DATA SECTION  ===================  */}
+      {/* ================= FORM + DATA WRAPPER ================= */}
+      <section className="w-full max-w-4xl min-h-[495px] mx-auto mt-5 ">
+        {/* ========== USERS LIST ========== */}
+        <div>
+          <h3 className="text-2xl font-bold mb-4 text-gray-800">All Users</h3>
 
-      <section className="w-[97%] mx-auto min-h-[500px] bg-white  pb-[25px]">
-        {/* =========== FORM FOR USER DATA  ============= */}
-
-        <form className="flex gap-x-3 items-center flex-row mt-2.5">
-          <label>
-            <p>Name</p>
-            <input
-              className="border rounded-md px-[3px] py-0.5 text-sm"
-              type="text"
-              name="name"
-              placeholder="Enter Your Name"
-            />
-          </label>
-
-          <label>
-            <p>Description</p>
-            <input
-              className="border rounded-md px-[3px] py-0.5 text-sm"
-              type="text"
-              name="description"
-              placeholder="Enter Your Name"
-            />
-          </label>
-
-          <button
-            className="bg-blue-500 text-white rounded-md px-2 text-[0.95rem] py-1.5"
-            type="submit"
-          >
-            Submit
-          </button>
-        </form>
-
-        {/* ========== FETCHED DATA SHOWING SECTION =============== */}
-
-        <section>
-          <h1 className="text-[1.7rem] font-semibold pt-5 pb-[5px]">Details</h1>
-
-          {userData.map((item, index) => (
-            <div key={index} className="bg-gray-100 my-[9px] py-[5px] px-2.5">
-              <p className="font-semibold">{item.name}</p>
-              <p className="text-sm text-black/70">{item.description}</p>
-            </div>
-          ))}
-        </section>
+          <div className="space-y-4">
+            {records.map((entry, index) => (
+              <div
+                key={index}
+                className="border border-gray-200 bg-white shadow-md rounded-xl px-4 py-3 hover:shadow-lg transition-all"
+              >
+                <h4 className="text-lg font-semibold text-blue-400">
+                  {entry.name}
+                </h4>
+                <p className="text-gray-600 mt-1">{entry.description}</p>
+              </div>
+            ))}
+          </div>
+        </div>
       </section>
 
-      {/* ==================  FOOTER  ===================  */}
-
-      <footer className="w-full h-[70px] bg-black/10 flex items-center justify-start">
-        <h1 className="pl-5 font-semibold text-[1.4rem] text-black">
-          Built by Saad Ali
-        </h1>
+      {/* ================= FOOTER ================= */}
+      <footer className="h-[70px] bg-blue-500 text-white flex items-center px-5 mt-6">
+        <p className="text-[1.4rem] font-semibold">Built By Saif Ali</p>
       </footer>
     </main>
   );
